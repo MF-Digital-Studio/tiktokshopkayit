@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { formDefs } from "@/content/forms";
 import { brand, type Role } from "@/content/site";
 import { openGraph } from "@/lib/seo";
-import { Wizard } from "../../wizard";
+import { ApplicationForm } from "../../application-form";
 
 const roles: Record<string, Role> = { marka: "brand", creator: "creator" };
 
@@ -38,7 +38,7 @@ export default async function Page({ params }: Props) {
           <p className="mt-2">{def.intro} Bu form TikTok’a değil, ajansımıza gönderilir.</p>
         </div>
       </div>
-      <Wizard key={role} role={role} />
+      <ApplicationForm key={role} role={role} />
     </>
   );
 }

@@ -17,7 +17,7 @@ export function SiteHeader() {
           <Link href="/#rota" className={`${link} hidden sm:inline`}>Rota</Link>
           <Link href="/rehber" className={link}>Rehber</Link>
           <Link href="/#sss" className={`${link} hidden sm:inline`}>SSS</Link>
-          <Link href="/#basla" className="rounded-full bg-tangerine px-4 py-2 font-bold text-ink hover:bg-sun">Ön kayıt</Link>
+          <Link href="/#basla" className="rounded-full bg-tangerine px-4 py-2 font-bold text-ink hover:bg-sun">Başvur</Link>
         </nav>
       </div>
     </header>
@@ -31,8 +31,8 @@ export function SiteFooter() {
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-cream/20 pb-8">
           <p className="font-display text-3xl font-extrabold md:text-4xl">Sıradaki kayıt seninki olsun.</p>
           <div className="flex flex-wrap gap-3">
-            <Link href={rolePath.brand} className="rounded-full bg-sun px-5 py-2.5 font-bold text-ink">Marka ön kaydı</Link>
-            <Link href={rolePath.creator} className="rounded-full bg-tangerine px-5 py-2.5 font-bold text-ink">Creator ön kaydı</Link>
+            <Link href={rolePath.brand} className="rounded-full bg-sun px-5 py-2.5 font-bold text-ink">Marka başvurusu</Link>
+            <Link href={rolePath.creator} className="rounded-full bg-tangerine px-5 py-2.5 font-bold text-ink">Creator başvurusu</Link>
           </div>
         </div>
         <p className="mt-6 max-w-2xl text-sm text-cream/80">{disclaimer}</p>

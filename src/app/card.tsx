@@ -36,7 +36,7 @@ export function Card({ role, name, detail, tags = [], progress, stamped }: CardD
       <div aria-hidden="true" className="card-shine pointer-events-none absolute inset-0" />
       <div className="relative">
         <div className="flex items-center justify-between font-mono text-xs font-bold uppercase">
-          <span>Ön kayıt kartı</span>
+          <span>Başvuru kartı</span>
           <span className="rounded-full bg-ink px-3 py-1 text-cream">{roleName[role]}</span>
         </div>
         <p className="mt-8 truncate font-display text-3xl font-extrabold">{name || "Adın burada"}</p>

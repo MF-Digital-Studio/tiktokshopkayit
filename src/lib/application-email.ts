@@ -1,6 +1,6 @@
 // Başvuru e-postasının HTML ve düz metin hâli. Dış bağımlılığı yok.
 // E-posta istemcileri için tablo düzeni ve satır içi stil kullanılır.
-// Site paleti: lacivert #0E1240 · krem #FFF6E5 · sarı #FFD45C · turuncu #FF6B2C
+// TikTok paleti: siyah #010101 · beyaz #FFFFFF · turkuaz #25F4EE · kırmızı-pembe #FE2C55
 
 export type EmailField = { label: string; value: string; half?: boolean };
 export type EmailSection = { title?: string; fields: EmailField[] };
@@ -14,10 +14,10 @@ type Input = {
   receivedAt?: Date;
 };
 
-const INK = "#0E1240";
-const PAPER = "#FFF6E5";
-const SUN = "#FFD45C";
-const ORANGE = "#FF6B2C";
+const INK = "#010101";
+const PAPER = "#FFFFFF";
+const CYAN = "#25F4EE";
+const PINK = "#FE2C55";
 
 const DISPLAY = "Impact,'Arial Narrow Bold','Arial Black',Arial,sans-serif";
 const BODY = "Arial,Helvetica,sans-serif";
@@ -68,7 +68,7 @@ export function renderApplicationEmail({
   replyTo,
   receivedAt = new Date(),
 }: Input): { html: string; text: string } {
-  const band = kind === "brand" ? ORANGE : SUN;
+  const band = kind === "brand" ? PINK : CYAN;
   const bandText = INK;
   const when = receivedAt.toLocaleString("tr-TR", {
     timeZone: "Europe/Istanbul",
@@ -109,12 +109,12 @@ export function renderApplicationEmail({
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
         <tr>
           <td style="padding:0 0 22px 4px;">
-            <span style="display:inline-block;background:${SUN};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border:2px solid ${INK};box-shadow:4px 4px 0 ${ORANGE};">tiktokshopkayit.com</span>
+            <span style="display:inline-block;background:${CYAN};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:6px 12px;border:2px solid ${INK};box-shadow:4px 4px 0 ${PINK};">TikTok Shop Kayıt</span>
           </td>
         </tr>
         <tr>
           <td bgcolor="${band}" style="background:${band};padding:28px 26px;border:2px solid ${INK};">
-            <span style="display:inline-block;background:${PAPER};color:${INK};font-family:${BODY};font-size:12px;font-weight:bold;padding:4px 12px;border:2px solid ${INK};border-radius:999px;">Yeni ön kayıt</span>
+            <span style="display:inline-block;background:${PAPER};color:${INK};font-family:${BODY};font-size:12px;font-weight:bold;padding:4px 12px;border:2px solid ${INK};border-radius:999px;">Yeni başvuru</span>
             <div style="font-family:${DISPLAY};font-size:46px;line-height:1;text-transform:uppercase;color:${bandText};margin-top:16px;">${escapeHtml(title)}</div>
             <div style="font-family:${BODY};font-size:13px;color:${bandText};margin-top:10px;">${escapeHtml(when)}</div>
           </td>
@@ -124,13 +124,13 @@ export function renderApplicationEmail({
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows}
             </table>
             <div style="padding-top:20px;">
-              <a href="${escapeHtml(replyHref)}" style="display:inline-block;background:${SUN};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:12px 22px;border:2px solid ${INK};box-shadow:4px 4px 0 ${INK};">Yanıtla</a>
+              <a href="${escapeHtml(replyHref)}" style="display:inline-block;background:${CYAN};color:${INK};font-family:${DISPLAY};font-size:20px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:12px 22px;border:2px solid ${INK};box-shadow:4px 4px 0 ${INK};">Yanıtla</a>
             </div>
           </td>
         </tr>
         <tr>
           <td style="padding:18px 4px 0;font-family:${BODY};font-size:12px;line-height:1.5;color:${PAPER};opacity:.7;">
-            Bu e-posta tiktokshopkayit.com ön kayıt formundan otomatik gönderildi. Bu iletiyi yanıtlarsan yanıt başvuru sahibine gider.
+            Bu e-posta sitedeki başvuru formundan otomatik gönderildi. Bu iletiyi yanıtlarsan yanıt başvuru sahibine gider.
           </td>
         </tr>
       </table>

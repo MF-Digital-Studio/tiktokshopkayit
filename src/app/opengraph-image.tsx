@@ -13,7 +13,7 @@ export default function OpengraphImage() {
           <div>TikTok Shop’ta</div>
           <div style={{ color: "#FFD45C" }}>yerini ayırt.</div>
         </div>
-        <div style={{ display: "flex", fontSize: 30 }}>Marka ve creator ön kaydı · Bağımsız ajans sitesi</div>
+        <div style={{ display: "flex", fontSize: 30 }}>Marka ve creator başvurusu · Bağımsız ajans sitesi</div>
       </div>
     ),
     size,

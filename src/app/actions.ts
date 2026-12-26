@@ -105,7 +105,7 @@ export async function submitApplication(
         process.env.MAIL_FROM ?? "TikTok Shop Kayıt <onboarding@resend.dev>",
       to: [to],
       reply_to: values.email,
-      subject: `[tiktokshopkayit.com] ${def.subject}: ${fullName}`.replace(/[\r\n]+/g, " "),
+      subject: `${def.subject}: ${fullName}`.replace(/[\r\n]+/g, " "),
       html,
       text,
     }),

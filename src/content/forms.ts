@@ -217,12 +217,11 @@ function price(name: string, label: string): FieldDef {
 
 export const formDefs: Record<FormType, FormDef> = {
   brand: {
-    title: "Marka ön kaydı",
-    intro: "İki kısa adım: önce sen, sonra markan.",
-    subject: "Yeni marka ön kaydı",
+    title: "Marka başvurusu",
+    intro: "Markanı kısaca anlat.",
+    subject: "Yeni marka başvurusu",
     sections: [
       {
-        title: "Seni tanıyalım",
         fields: [
           {
             name: "name",
@@ -233,11 +232,6 @@ export const formDefs: Record<FormType, FormDef> = {
             maxLength: 120,
           },
           email,
-        ],
-      },
-      {
-        title: "Markan",
-        fields: [
           {
             name: "brand",
             label: "Marka adı",
@@ -270,9 +264,9 @@ export const formDefs: Record<FormType, FormDef> = {
     ],
   },
   creator: {
-    title: "Creator ön kaydı",
-    intro: "Altı kısa adım. Yıldızsız alanları boş geçebilirsin.",
-    subject: "Yeni creator ön kaydı",
+    title: "Creator başvurusu",
+    intro: "Kendini ve hesaplarını anlat.",
+    subject: "Yeni creator başvurusu",
     requireNotice: true,
     sections: [
       {
@@ -431,19 +425,18 @@ export const formDefs: Record<FormType, FormDef> = {
           price("YtVideo", "YouTube uzun video"),
         ],
       },
-      { title: "Son söz", fields: [{ ...message, label: "Bize iletmek istediklerin" }] },
+      { title: "Mesajın", fields: [{ ...message, label: "Bize iletmek istediklerin" }] },
     ],
   },
 };
 
 export const formCopy = {
-  submit: "Kaydımı gönder",
+  submit: "Başvuruyu gönder",
   sending: "Gönderiliyor…",
-  back: "Geri",
-  next: "Devam et",
-  successTitle: "Kayıt alındı",
-  successText: "Ön kaydın bize ulaştı. Sana e-postayla döneceğiz.",
-  again: "Yeni kayıt",
+  back: "Geri çevir",
+  successTitle: "Alındı",
+  successText: "Başvurun bize ulaştı. Sana e-postayla döneceğiz.",
+  again: "Yeni başvuru",
   close: "Ana sayfaya dön",
   errorGeneric: "Gönderilemedi. Biraz sonra tekrar dene.",
   errorField: "Şu alanı kontrol et:",

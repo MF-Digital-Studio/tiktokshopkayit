@@ -45,7 +45,7 @@ export const notice: { title: string; intro: string; sections: LegalSection[] } 
     {
       heading: "Verileri nasıl topluyoruz?",
       paragraphs: [
-        "tiktokshopkayit.com üzerindeki ön kayıt formu aracılığıyla, otomatik yolla topluyoruz.",
+        "tiktokshopkayit.com üzerindeki başvuru formu aracılığıyla, otomatik yolla topluyoruz.",
       ],
     },
     {

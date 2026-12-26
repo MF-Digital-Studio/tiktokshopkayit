@@ -44,7 +44,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <Link href={rolePath[side.role]} className="mt-auto w-fit rounded-full bg-cobalt px-5 py-2.5 font-bold text-cream hover:bg-ink">
-                  {side.role === "brand" ? "Marka ön kaydı" : "Creator ön kaydı"} →
+                  {side.role === "brand" ? "Marka başvurusu" : "Creator başvurusu"} →
                 </Link>
               </div>
             ))}

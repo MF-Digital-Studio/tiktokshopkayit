@@ -57,7 +57,7 @@ export default async function Page({ params }: Props) {
         </section>
       ))}
       <Link href={rolePath[guide.role]} className="mt-10 inline-block rounded-full border-2 border-ink bg-tangerine px-6 py-3 font-display text-lg font-extrabold">
-        {guide.role === "brand" ? "Marka ön kaydı" : "Creator ön kaydı"} →
+        {guide.role === "brand" ? "Marka başvurusu" : "Creator başvurusu"} →
       </Link>
       <h2 className="mt-16 mb-5 font-display text-2xl font-extrabold">Diğer yazılar</h2>
       <GuideList except={guide.slug} />

@@ -1,6 +1,6 @@
 # tiktokshopkayit.com
 
-Marka ve creator ön kayıt sitesi (Next.js App Router, TypeScript, Tailwind CSS). Bağımsız ajans sitesidir.
+Marka ve creator başvuru sitesi (Next.js App Router, TypeScript, Tailwind CSS). Bağımsız ajans sitesidir.
 
 ```bash
 npm install

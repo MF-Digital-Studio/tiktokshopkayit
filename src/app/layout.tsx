@@ -6,9 +6,9 @@ import { SiteFooter, SiteHeader } from "./chrome";
 import { brand } from "@/content/site";
 import { GSC_CODE, SITE_URL } from "@/lib/analytics";
 
-const title = "TikTok Shop Kayıt | Marka ve Creator Ön Kaydı";
+const title = "TikTok Shop Kayıt | Marka ve Creator Başvurusu";
 const description =
-  "TikTok Shop’ta satış yapmak isteyen markalar ve komisyon kazanmak isteyen creator’lar için bağımsız ajans ön kaydı.";
+  "TikTok Shop’ta satış yapmak isteyen markalar ve komisyon kazanmak isteyen creator’lar için bağımsız ajans başvurusu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -9,9 +9,9 @@ export const rolePath: Record<Role, string> = { brand: "/kayit/marka", creator: 
 export const roleName: Record<Role, string> = { brand: "Marka", creator: "Creator" };
 
 export const hero = {
-  eyebrow: "Marka ve creator ön kaydı",
+  eyebrow: "Marka ve creator başvurusu",
   title: ["TikTok Shop’ta", "yerini ayırt."],
-  text: "Ürün satmak isteyen marka da, tanıttıkça kazanmak isteyen creator da aynı yerden başlar: kısa bir ön kayıt. Kartını doldur, gerisini birlikte planlayalım.",
+  text: "Ürün satmak isteyen marka da, tanıttıkça kazanmak isteyen creator da aynı yerden başlar: kısa bir başvuru. Kartını doldur, gerisini birlikte planlayalım.",
 };
 
 export const about = {
@@ -41,14 +41,14 @@ export const about = {
 
 export const route: Record<Role, { title: string; text: string }[]> = {
   brand: [
-    { title: "Ön kayıt", text: "Markanı, kategorini ve mağaza linkini paylaşırsın." },
+    { title: "Başvuru", text: "Markanı, kategorini ve mağaza linkini paylaşırsın." },
     { title: "Uygunluk", text: "Hedef pazarın satıcı koşullarını ve gereken belgeleri birlikte gözden geçiririz." },
     { title: "Vitrin", text: "Ürün başlığı, görseller, fiyat, stok, kargo ve iade bilgileri hazırlanır." },
     { title: "Creator eşleşmesi", text: "Kategorine uyan creator’lar belirlenir, numune ve komisyon koşulları konuşulur." },
     { title: "İlk satış", text: "Videolar ve yayınlar yayına girer; tıklama ve siparişe bakıp düzeltme yapılır." },
   ],
   creator: [
-    { title: "Ön kayıt", text: "Hesaplarını, kategorilerini ve istersen fiyatlarını paylaşırsın." },
+    { title: "Başvuru", text: "Hesaplarını, kategorilerini ve istersen fiyatlarını paylaşırsın." },
     { title: "Uygunluk", text: "Hesabının bağlı olduğu pazarın yaş ve takipçi koşullarına birlikte bakarız." },
     { title: "Profil", text: "Hangi ürünleri inandırıcı biçimde anlatabileceğini netleştiririz." },
     { title: "Marka eşleşmesi", text: "Uygun kampanya çıktığında brief, numune ve komisyon koşulları iletilir." },
@@ -107,9 +107,9 @@ export const guides: Guide[] = [
 ];
 
 export const faq = [
-  { q: "Bu formu doldurunca TikTok mağazam açılır mı?", a: "Hayır. Form, ajansımıza gönderilen bir ön kayıttır. Mağaza ve affiliate başvuruları TikTok’un kendi koşullarına ve onayına bağlıdır." },
-  { q: "Türkiye’den ön kayıt yapabilir miyim?", a: "Evet. TikTok Shop’un kullanılabilirliği ise hedeflediğin pazara ve platformun uygunluk kurallarına bağlıdır." },
-  { q: "Takipçim az, yine de başvurabilir miyim?", a: "Ön kayıt yapabilirsin. Affiliate özelliğine erişim için gereken takipçi sayısı pazara göre değişir." },
+  { q: "Bu formu doldurunca TikTok mağazam açılır mı?", a: "Hayır. Form, ajansımıza gönderilen bir başvurudur. Mağaza ve affiliate başvuruları TikTok’un kendi koşullarına ve onayına bağlıdır." },
+  { q: "Türkiye’den başvurabilir miyim?", a: "Evet. TikTok Shop’un kullanılabilirliği ise hedeflediğin pazara ve platformun uygunluk kurallarına bağlıdır." },
+  { q: "Takipçim az, yine de başvurabilir miyim?", a: "Başvurabilirsin. Affiliate özelliğine erişim için gereken takipçi sayısı pazara göre değişir." },
   { q: "Markam yeni, henüz sitem yok. Sorun olur mu?", a: "Web sitesi alanı isteğe bağlıdır. Markanı ve ürün kategorini yazman başlamak için yeterli." },
   { q: "Bilgilerim nerede kullanılıyor?", a: "Başvurunu değerlendirmek ve seninle iletişime geçmek için. Ayrıntılar aydınlatma metninde." },
 ];

@@ -8,7 +8,7 @@ export function RouteMap() {
   return (
     <section id="rota" className="mx-auto max-w-4xl px-5 py-20">
       <h2 className="font-display text-4xl font-extrabold md:text-5xl">Kayıttan ilk satışa rota</h2>
-      <p className="mt-3 max-w-xl">Ön kaydın ardından seni ne bekliyor? Beş durakta özetledik. Süre ve sonuç; pazara, ürüne ve platform onaylarına göre değişir.</p>
+      <p className="mt-3 max-w-xl">Başvurunun ardından seni ne bekliyor? Beş durakta özetledik. Süre ve sonuç; pazara, ürüne ve platform onaylarına göre değişir.</p>
       <div role="group" aria-label="Rota türü" className="mt-6 inline-flex rounded-full border-2 border-ink p-1">
         {(["brand", "creator"] as const).map((r) => (
           <button key={r} type="button" aria-pressed={role === r} onClick={() => setRole(r)} className="cursor-pointer rounded-full px-5 py-2 font-bold aria-pressed:bg-ink aria-pressed:text-cream">

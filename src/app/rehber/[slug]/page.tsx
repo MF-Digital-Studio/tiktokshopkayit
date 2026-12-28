@@ -48,15 +48,15 @@ export default async function Page({ params }: Props) {
         }}
       />
       <Link href="/rehber" className="text-sm font-bold text-cyan underline">← Tüm yazılar</Link>
-      <h1 className="mt-5 font-display text-5xl leading-[1.08] uppercase md:text-7xl">{guide.title}</h1>
+      <h1 className="mt-5 font-display text-5xl leading-[1.15] uppercase md:text-7xl">{guide.title}</h1>
       <p className="mt-5 text-lg text-white/80">{guide.text}</p>
       {guide.sections.map((s) => (
-        <section key={s.heading} className="mt-8 border-l-4 border-pink pl-5">
+        <section key={s.heading} className="mt-8 border-t-2 border-white/30 pt-5">
           <h2 className="font-display text-3xl tracking-wide uppercase">{s.heading}</h2>
           <p className="mt-2 leading-relaxed text-white/80">{s.text}</p>
         </section>
       ))}
-      <Link href={rolePath[guide.role]} className="btn-pop mt-12 inline-block rounded-xl bg-pink px-8 py-3.5 font-display text-2xl uppercase">
+      <Link href={rolePath[guide.role]} className="btn-fill mt-12 inline-block px-10 py-4 font-display text-2xl uppercase">
         {guide.role === "brand" ? "Marka başvurusu" : "Creator başvurusu"} →
       </Link>
       <h2 className="mt-20 mb-6 font-display text-3xl uppercase">Diğer yazılar</h2>

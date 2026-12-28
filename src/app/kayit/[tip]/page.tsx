@@ -32,12 +32,10 @@ export default async function Page({ params }: Props) {
   const def = formDefs[role];
   return (
     <>
-      <div className="relative isolate overflow-hidden border-b border-white/10 bg-black">
-        <span aria-hidden="true" className="orb -top-32 right-0 -z-10 size-80 bg-pink" />
-        <span aria-hidden="true" className="orb -bottom-40 -left-20 -z-10 size-80 bg-cyan" />
-        <div className="mx-auto max-w-6xl px-5 py-14">
-          <h1 className="split font-display text-5xl leading-[1.08] uppercase md:text-8xl">{def.title}</h1>
-          <p className="mt-4 text-white/80">{def.intro} Bu form TikTok’a değil, ajansımıza gönderilir.</p>
+      <div className={`text-night ${role === "brand" ? "bg-pink" : "bg-cyan"}`}>
+        <div className="mx-auto max-w-6xl px-5 py-12">
+          <h1 className="font-display text-5xl leading-[1.15] uppercase md:text-8xl">{def.title}</h1>
+          <p className="mt-4 text-lg font-semibold">{def.intro} Bu form TikTok’a değil, ajansımıza gönderilir.</p>
         </div>
       </div>
       <ApplicationForm key={role} role={role} />

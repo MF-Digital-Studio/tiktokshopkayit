@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-night: #07070a;
-  --color-surface: #121217;
+  --color-night: #0a0a0a;
+  --color-paper: #f4f2ec;
   --color-cyan: #25f4ee;
   --color-pink: #fe2c55;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -15,37 +15,29 @@ body { background: var(--color-night); color: #fff; }
 
 :focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 3px; }
 
-/* Büyük başlıklarda turkuaz-pembe kayma */
-.split { text-shadow: -0.045em 0 0 var(--color-cyan), 0.045em 0 0 var(--color-pink); }
-.split-hover { transition: text-shadow 200ms ease; }
-.split-hover:hover { text-shadow: -0.05em 0 0 var(--color-cyan), 0.05em 0 0 var(--color-pink); }
-
-/* Ana düğme: üzerine gelince iki renkli gölge açılır */
-.btn-pop {
-  box-shadow: -3px -3px 0 var(--color-cyan), 3px 3px 0 #fff;
-  transition: box-shadow 180ms ease, translate 180ms ease;
+/* Ana düğme: pembe zemin, üzerine gelince turkuaz soldan süpürür */
+.btn-fill {
+  color: #0a0a0a;
+  background: linear-gradient(90deg, var(--color-cyan) 50%, var(--color-pink) 50%) 100% 0 / 201% 100%;
+  transition: background-position 260ms cubic-bezier(0.7, 0, 0.2, 1);
 }
-.btn-pop:hover { box-shadow: -7px -7px 0 var(--color-cyan), 7px 7px 0 #fff; translate: 0 -2px; }
-.btn-pop:active { box-shadow: -2px -2px 0 var(--color-cyan), 2px 2px 0 #fff; translate: 0 1px; }
+.btn-fill:hover, .btn-fill:focus-visible { background-position: 0 0; }
 
-/* Kutular: üzerine gelince yükselir, kenarı renklenir */
-.lift {
-  border: 1px solid rgb(255 255 255 / 0.12);
-  background: var(--color-surface);
-  transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+/* Satırlar: üzerine gelince zemin beyaza döner */
+.row-fill {
+  background: linear-gradient(0deg, var(--color-paper) 50%, transparent 50%) 0 0 / 100% 201%;
+  transition: background-position 240ms cubic-bezier(0.7, 0, 0.2, 1), color 160ms ease;
 }
-.lift:hover {
-  translate: 0 -5px;
-  border-color: rgb(255 255 255 / 0.3);
-  box-shadow: -10px 0 34px -14px var(--color-cyan), 10px 0 34px -14px var(--color-pink);
-}
+.row-fill:hover, .row-fill:focus-visible { background-position: 0 100%; color: #0a0a0a; }
 
-/* Giriş arka planı: yavaş dolaşan ışıklar */
-.orb { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.5; animation: drift 14s ease-in-out infinite alternate; }
-@keyframes drift { to { translate: 12vw 8vh; scale: 1.25; } }
-
-.card-shine {
-  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgb(255 255 255 / 0.18), transparent 55%);
+/* Başlıktaki renk bloğu */
+.slab {
+  background: var(--color-cyan);
+  color: #0a0a0a;
+  box-shadow: 0.11em 0.11em 0 var(--color-pink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 0.12em;
 }
 
 .barcode {
@@ -58,26 +50,18 @@ body { background: var(--color-night); color: #fff; }
 }
 .stamp { animation: stamp 500ms cubic-bezier(0.2, 1.3, 0.4, 1) both; }
 
-@keyframes float { 50% { translate: 0 -12px; } }
-.float { animation: float 6s ease-in-out infinite; }
-
-/* Kayan yazı bandı */
-@keyframes marquee { to { transform: translateX(-50%); } }
-.marquee { animation: marquee 28s linear infinite; }
-
 @keyframes rise { from { opacity: 0; translate: 0 28px; } }
-.rise { animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 /* Destekleyen tarayıcılarda kaydırdıkça belirir */
 @supports (animation-timeline: view()) {
   .reveal {
     animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 55%;
+    animation-range: entry 0% entry 45%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .stamp, .float, .reveal, .rise, .marquee, .orb { animation: none; }
+  .stamp, .reveal { animation: none; }
 }

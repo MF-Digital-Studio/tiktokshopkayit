@@ -1,6 +1,3 @@
-"use client";
-
-import type { PointerEvent } from "react";
 import { domain, roleName, type Role } from "@/content/site";
 
 export type CardData = {
@@ -13,54 +10,43 @@ export type CardData = {
   stamped?: boolean;
 };
 
-function tilt(e: PointerEvent<HTMLDivElement>) {
-  if (e.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const el = e.currentTarget;
-  const r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width;
-  const y = (e.clientY - r.top) / r.height;
-  el.style.transform = `perspective(900px) rotateY(${(x - 0.5) * 14}deg) rotateX(${(0.5 - y) * 14}deg)`;
-  el.style.setProperty("--mx", `${x * 100}%`);
-  el.style.setProperty("--my", `${y * 100}%`);
-}
+const rowLabel = "text-[0.65rem] font-bold tracking-[0.2em] text-night/55 uppercase";
 
-/** Form doldukça canlanan kayıt kartı. */
+/** Form doldukça dolan başvuru etiketi (kargo etiketi görünümünde). */
 export function Card({ role, name, detail, tags = [], progress, stamped }: CardData) {
   const brand = role === "brand";
   return (
-    <div
-      onPointerMove={tilt}
-      onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
-      className={`relative w-full max-w-sm overflow-hidden rounded-3xl border border-white/20 bg-surface/90 p-6 backdrop-blur-md transition-[transform,box-shadow] duration-200 ease-out ${brand ? "shadow-[-10px_10px_0_var(--color-cyan),10px_-10px_0_var(--color-pink)]" : "shadow-[-10px_10px_0_var(--color-pink),10px_-10px_0_var(--color-cyan)]"}`}
-    >
-      <div aria-hidden="true" className="card-shine pointer-events-none absolute inset-0" />
-      <div className="relative">
-        <div className="flex items-center justify-between text-xs font-extrabold tracking-widest uppercase">
-          <span>Başvuru kartı</span>
-          <span className={`rounded-full px-3 py-1 text-night ${brand ? "bg-cyan" : "bg-pink"}`}>{roleName[role]}</span>
+    <div className="relative w-full max-w-sm rotate-2 bg-paper text-night shadow-[0_24px_60px_rgb(0_0_0/0.6)] transition-transform duration-300 hover:rotate-0">
+      {/* bant */}
+      <span aria-hidden="true" className="absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 -rotate-3 bg-cyan/85" />
+      <div className="flex items-stretch justify-between border-b-2 border-night">
+        <span className="px-5 pt-6 pb-3 font-display text-2xl uppercase">Başvuru fişi</span>
+        <span className={`grid min-w-24 place-items-center px-3 font-display text-xl uppercase ${brand ? "bg-pink" : "bg-cyan"}`}>{roleName[role]}</span>
+      </div>
+      <div className="border-b border-dashed border-night/50 px-5 py-4">
+        <p className={rowLabel}>Kimden</p>
+        <p className="mt-1 truncate font-display text-4xl leading-tight uppercase">{name || "Adın burada"}</p>
+        <p className="truncate text-sm font-semibold">{detail || (brand ? "Markanın adı" : "@kullaniciadi")}</p>
+      </div>
+      <div className="border-b border-dashed border-night/50 px-5 py-4">
+        <p className={rowLabel}>İçerik</p>
+        <p className="mt-1 h-10 overflow-hidden text-sm font-semibold">
+          {tags.length ? `${tags.slice(0, 4).join(" / ")}${tags.length > 4 ? ` +${tags.length - 4}` : ""}` : "Kategorin"}
+        </p>
+      </div>
+      <div className="px-5 py-4">
+        <div className="flex justify-between">
+          <span className={rowLabel}>Doluluk</span>
+          <span className="text-xs font-extrabold">%{progress}</span>
         </div>
-        <p className="mt-8 truncate font-display text-4xl leading-tight uppercase">{name || "Adın burada"}</p>
-        <p className="mt-1 truncate text-sm font-medium text-white/70">{detail || (brand ? "Markanın adı" : "@kullaniciadi")}</p>
-        <div className="mt-4 flex h-14 flex-wrap content-start gap-1.5 overflow-hidden">
-          {tags.length ? (
-            tags.slice(0, 4).map((t) => (
-              <span key={t} className="rounded-full border border-white/40 px-2.5 py-0.5 text-xs font-bold">{t}</span>
-            ))
-          ) : (
-            <span className="rounded-full border border-dashed border-white/40 px-2.5 py-0.5 text-xs">Kategorin</span>
-          )}
-          {tags.length > 4 && <span className="text-xs font-bold">+{tags.length - 4}</span>}
+        <div className="mt-1.5 h-3 border-2 border-night" role="progressbar" aria-label="Kayıt doluluğu" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-full bg-night transition-[width] duration-300" style={{ width: `${progress}%` }} />
         </div>
-        <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Kayıt doluluğu" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
-          <div className="h-full bg-linear-to-r from-cyan to-pink transition-[width] duration-300" style={{ width: `${progress}%` }} />
-        </div>
-        <div className="mt-4 flex items-end justify-between gap-4">
-          <span aria-hidden="true" className="barcode h-8 w-28" />
-          <span className="text-[0.65rem] text-white/60">{domain}</span>
-        </div>
+        <span aria-hidden="true" className="barcode mt-4 block h-12 w-full" />
+        <p className="mt-1.5 text-center text-[0.65rem] font-bold tracking-[0.3em]">{domain}</p>
       </div>
       {stamped && (
-        <span className="stamp absolute top-1/2 left-1/2 -mt-7 -ml-28 w-56 rounded-xl border-4 border-cyan bg-night/95 py-2 text-center font-display text-3xl text-cyan uppercase">
+        <span className="stamp absolute top-1/2 left-1/2 -mt-7 -ml-28 w-56 border-4 border-pink bg-paper/95 py-2 text-center font-display text-4xl text-pink uppercase">
           Alındı
         </span>
       )}

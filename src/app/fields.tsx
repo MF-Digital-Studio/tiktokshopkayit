@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { FieldDef } from "@/content/forms";
 
 const control =
-  "mt-1.5 block w-full min-w-0 rounded-xl border border-white/15 bg-surface px-3.5 text-base transition-colors placeholder:text-white/35 hover:border-white/35 focus:border-cyan";
+  "mt-1.5 block w-full min-w-0 border-b-2 border-white/30 bg-white/5 px-3.5 text-base transition-colors placeholder:text-white/35 hover:border-white focus:border-cyan";
 
 function CategoryField({ field }: { field: FieldDef }) {
   const [count, setCount] = useState(0);
@@ -28,7 +28,7 @@ function CategoryField({ field }: { field: FieldDef }) {
               required={i === 0 && count === 0 && !field.optional}
               className="peer absolute inset-0 size-full cursor-pointer appearance-none"
             />
-            <span className="pointer-events-none relative flex min-h-10 items-center rounded-full border border-white/15 bg-surface px-3.5 text-sm font-medium transition-colors peer-hover:border-cyan peer-checked:border-pink peer-checked:bg-pink/25 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan">
+            <span className="pointer-events-none relative flex min-h-10 items-center border-2 border-white/25 px-3.5 text-sm font-medium transition-colors peer-hover:border-white peer-checked:border-pink peer-checked:bg-pink peer-checked:text-night peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan">
               {o}
             </span>
           </label>

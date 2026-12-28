@@ -5,7 +5,7 @@ export const metadata = { title: "Gizlilik ve aydınlatma metni", robots: { inde
 export default function Page() {
   return (
     <div className="mx-auto max-w-2xl px-5 py-14 text-sm leading-relaxed">
-      <h1 className="mb-3 font-display text-3xl font-extrabold">{notice.title}</h1>
+      <h1 className="mb-3 font-display text-5xl uppercase">{notice.title}</h1>
       <p className="mb-8">{notice.intro}</p>
       {notice.sections.map((s) => (
         <section key={s.heading} className="mb-6">

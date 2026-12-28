@@ -7,11 +7,11 @@ export const contentType = "image/png";
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#2638C4", color: "#FFF6E5", padding: 72 }}>
-        <div style={{ display: "flex", fontSize: 34, color: "#FFD45C" }}>tiktokshopkayit.com</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#07070A", color: "#FFFFFF", padding: 72 }}>
+        <div style={{ display: "flex", fontSize: 34, color: "#25F4EE" }}>tiktokshopkayit.com</div>
         <div style={{ display: "flex", flexDirection: "column", fontSize: 108, fontWeight: 900, lineHeight: 1.05 }}>
           <div>TikTok Shop’ta</div>
-          <div style={{ color: "#FFD45C" }}>yerini ayırt.</div>
+          <div style={{ color: "#FE2C55" }}>yerini ayırt.</div>
         </div>
         <div style={{ display: "flex", fontSize: 30 }}>Marka ve creator başvurusu · Bağımsız ajans sitesi</div>
       </div>

@@ -64,7 +64,7 @@ function reset() {
 }
 
 const btn =
-  "border border-[#FFFFFF]/60 px-3 py-1.5 text-xs font-bold hover:bg-[#FFFFFF] hover:text-[#0E1240] focus-visible:bg-[#FFFFFF] focus-visible:text-[#0E1240] focus-visible:outline-none";
+  "border border-[#FFFFFF]/60 px-3 py-1.5 text-xs font-bold hover:bg-[#FFFFFF] hover:text-[#07070A] focus-visible:bg-[#FFFFFF] focus-visible:text-[#07070A] focus-visible:outline-none";
 
 export function Consent() {
   const choice = useChoice();
@@ -87,7 +87,7 @@ export function Consent() {
         <div
           role="dialog"
           aria-label="Çerez tercihleri"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl border-2 border-[#FFD45C] bg-[#0E1240] p-4 text-xs leading-relaxed text-[#FFFFFF]"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl border-2 border-[#25F4EE] bg-[#121217] p-4 text-xs leading-relaxed text-[#FFFFFF]"
         >
           <p>
             Siteyi geliştirmek için Google Analytics çerezleri kullanmak

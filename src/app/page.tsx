@@ -6,6 +6,7 @@ import { SITE_URL } from "@/lib/analytics";
 import { Hero } from "./hero";
 import { RouteMap } from "./route-map";
 import { GuideList } from "./guide-list";
+import { Marquee } from "./marquee";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -25,25 +26,26 @@ export default function Home() {
         }}
       />
       <Hero />
+      <Marquee />
       <RouteMap />
 
-      <section className="border-y-2 border-ink bg-sun">
-        <div className="mx-auto max-w-6xl px-5 py-20">
-          <h2 className="max-w-2xl font-display text-4xl font-extrabold md:text-5xl">{about.title}</h2>
-          <p className="mt-4 max-w-2xl text-lg">{about.text}</p>
+      <section className="border-y border-white/10 bg-black">
+        <div className="mx-auto max-w-6xl px-5 py-24">
+          <h2 className="max-w-3xl font-display text-5xl leading-[1.08] uppercase md:text-7xl">{about.title}</h2>
+          <p className="mt-5 max-w-2xl text-lg text-white/75">{about.text}</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             {about.sides.map((side) => (
-              <div key={side.role} className="flex flex-col rounded-3xl border-2 border-ink bg-cream p-7">
-                <h3 className="font-display text-2xl font-extrabold">{side.title}</h3>
-                <ul className="mt-4 mb-6 grid gap-3">
+              <div key={side.role} className="lift reveal flex flex-col rounded-3xl p-8">
+                <h3 className="font-display text-3xl uppercase">{side.title}</h3>
+                <ul className="mt-5 mb-8 grid gap-3 text-white/85">
                   {side.points.map((p) => (
                     <li key={p} className="flex gap-3">
-                      <span aria-hidden="true" className="font-bold text-cobalt">✓</span>
+                      <span aria-hidden="true" className="font-extrabold text-cyan">✓</span>
                       {p}
                     </li>
                   ))}
                 </ul>
-                <Link href={rolePath[side.role]} className="mt-auto w-fit rounded-full bg-cobalt px-5 py-2.5 font-bold text-cream hover:bg-ink">
+                <Link href={rolePath[side.role]} className="mt-auto w-fit rounded-xl bg-white px-6 py-3 font-extrabold text-night transition-colors hover:bg-cyan">
                   {side.role === "brand" ? "Marka başvurusu" : "Creator başvurusu"} →
                 </Link>
               </div>
@@ -52,20 +54,20 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-5 py-20">
-        <h2 className="mb-8 font-display text-4xl font-extrabold">Başlamadan oku</h2>
+      <section className="mx-auto max-w-4xl px-5 py-24">
+        <h2 className="mb-10 font-display text-5xl uppercase md:text-6xl">Başlamadan oku</h2>
         <GuideList />
       </section>
 
       <section id="sss" className="mx-auto max-w-3xl px-5 pb-24">
-        <h2 className="mb-6 font-display text-4xl font-extrabold">Sık sorulanlar</h2>
+        <h2 className="mb-8 font-display text-5xl uppercase md:text-6xl">Sık sorulanlar</h2>
         {faq.map(({ q, a }) => (
-          <details key={q} className="group border-b-2 border-ink">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold">
+          <details key={q} className="group border-b border-white/15">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-extrabold transition-colors hover:text-cyan">
               {q}
-              <span aria-hidden="true" className="text-2xl text-cobalt transition-transform group-open:rotate-45">+</span>
+              <span aria-hidden="true" className="text-3xl text-pink transition-transform group-open:rotate-45">+</span>
             </summary>
-            <p className="pb-4">{a}</p>
+            <p className="pb-5 text-white/75">{a}</p>
           </details>
         ))}
       </section>

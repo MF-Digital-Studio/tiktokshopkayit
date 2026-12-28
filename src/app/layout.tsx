@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { body, code, head } from "./fonts";
+import { body, head } from "./fonts";
 import { Consent } from "./consent";
 import { SiteFooter, SiteHeader } from "./chrome";
 import { brand } from "@/content/site";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="tr" data-scroll-behavior="smooth" className={`${head.variable} ${body.variable} ${code.variable} antialiased`}>
+    <html lang="tr" data-scroll-behavior="smooth" className={`${head.variable} ${body.variable} antialiased`}>
       <body className="flex min-h-screen flex-col font-sans">
         <SiteHeader />
         <main className="flex-1">{children}</main>

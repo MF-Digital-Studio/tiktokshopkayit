@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="mx-auto max-w-4xl px-5 py-16">
-      <h1 className="font-display text-5xl font-extrabold">Başlangıç rehberi</h1>
-      <p className="mt-3 mb-10 text-lg">{description}</p>
+      <h1 className="split font-display text-6xl leading-[1.08] uppercase md:text-8xl">Başlangıç rehberi</h1>
+      <p className="mt-5 mb-12 text-lg text-white/80">{description}</p>
       <GuideList />
     </div>
   );

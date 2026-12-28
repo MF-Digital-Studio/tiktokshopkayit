@@ -1,32 +1,51 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cobalt: #2638c4;
-  --color-ink: #0e1240;
-  --color-cream: #fff6e5;
-  --color-sun: #ffd45c;
-  --color-tangerine: #ff6b2c;
+  --color-night: #07070a;
+  --color-surface: #121217;
+  --color-cyan: #25f4ee;
+  --color-pink: #fe2c55;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-head), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-code), ui-monospace, monospace;
+  --font-display: var(--font-head), Impact, ui-sans-serif, system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; }
-body { background: var(--color-cream); color: var(--color-ink); }
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { background: var(--color-night); color: #fff; }
+::selection { background: var(--color-pink); color: #fff; }
 
-:focus-visible { outline: 3px solid var(--color-tangerine); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 3px; }
 
-/* Ana giriş ve üst bant: ince kareli zemin */
-.grid-paper {
-  background-image:
-    linear-gradient(rgb(255 246 229 / 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 246 229 / 0.09) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* Büyük başlıklarda turkuaz-pembe kayma */
+.split { text-shadow: -0.045em 0 0 var(--color-cyan), 0.045em 0 0 var(--color-pink); }
+.split-hover { transition: text-shadow 200ms ease; }
+.split-hover:hover { text-shadow: -0.05em 0 0 var(--color-cyan), 0.05em 0 0 var(--color-pink); }
+
+/* Ana düğme: üzerine gelince iki renkli gölge açılır */
+.btn-pop {
+  box-shadow: -3px -3px 0 var(--color-cyan), 3px 3px 0 #fff;
+  transition: box-shadow 180ms ease, translate 180ms ease;
+}
+.btn-pop:hover { box-shadow: -7px -7px 0 var(--color-cyan), 7px 7px 0 #fff; translate: 0 -2px; }
+.btn-pop:active { box-shadow: -2px -2px 0 var(--color-cyan), 2px 2px 0 #fff; translate: 0 1px; }
+
+/* Kutular: üzerine gelince yükselir, kenarı renklenir */
+.lift {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  background: var(--color-surface);
+  transition: translate 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+.lift:hover {
+  translate: 0 -5px;
+  border-color: rgb(255 255 255 / 0.3);
+  box-shadow: -10px 0 34px -14px var(--color-cyan), 10px 0 34px -14px var(--color-pink);
 }
 
-/* Kart üzerinde kayan ışık */
+/* Giriş arka planı: yavaş dolaşan ışıklar */
+.orb { position: absolute; border-radius: 9999px; filter: blur(90px); opacity: 0.5; animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { to { translate: 12vw 8vh; scale: 1.25; } }
+
 .card-shine {
-  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgb(255 255 255 / 0.55), transparent 55%);
+  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgb(255 255 255 / 0.18), transparent 55%);
 }
 
 .barcode {
@@ -39,23 +58,26 @@ body { background: var(--color-cream); color: var(--color-ink); }
 }
 .stamp { animation: stamp 500ms cubic-bezier(0.2, 1.3, 0.4, 1) both; }
 
-@keyframes step-in { from { opacity: 0; transform: translateX(24px); } }
-.step-in { animation: step-in 280ms ease-out; }
-
-@keyframes float { 50% { translate: 0 -10px; } }
+@keyframes float { 50% { translate: 0 -12px; } }
 .float { animation: float 6s ease-in-out infinite; }
 
-/* Rota durakları: destekleyen tarayıcılarda kaydırdıkça belirir */
+/* Kayan yazı bandı */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 28s linear infinite; }
+
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+.rise { animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Destekleyen tarayıcılarda kaydırdıkça belirir */
 @supports (animation-timeline: view()) {
   .reveal {
-    animation: reveal linear both;
+    animation: rise linear both;
     animation-timeline: view();
-    animation-range: entry 0% entry 60%;
+    animation-range: entry 0% entry 55%;
   }
 }
-@keyframes reveal { from { opacity: 0; translate: 0 36px; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .stamp, .step-in, .float, .reveal { animation: none; }
+  .stamp, .float, .reveal, .rise, .marquee, .orb { animation: none; }
 }

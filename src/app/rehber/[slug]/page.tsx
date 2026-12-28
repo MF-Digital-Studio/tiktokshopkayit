@@ -47,19 +47,19 @@ export default async function Page({ params }: Props) {
           mainEntityOfPage: `${SITE_URL}/rehber/${guide.slug}`,
         }}
       />
-      <Link href="/rehber" className="text-sm font-bold underline">← Tüm yazılar</Link>
-      <h1 className="mt-5 font-display text-4xl font-extrabold md:text-5xl">{guide.title}</h1>
-      <p className="mt-4 text-lg">{guide.text}</p>
+      <Link href="/rehber" className="text-sm font-bold text-cyan underline">← Tüm yazılar</Link>
+      <h1 className="mt-5 font-display text-5xl leading-[1.08] uppercase md:text-7xl">{guide.title}</h1>
+      <p className="mt-5 text-lg text-white/80">{guide.text}</p>
       {guide.sections.map((s) => (
-        <section key={s.heading} className="mt-8 border-l-4 border-tangerine pl-5">
-          <h2 className="font-display text-2xl font-extrabold">{s.heading}</h2>
-          <p className="mt-2 leading-relaxed">{s.text}</p>
+        <section key={s.heading} className="mt-8 border-l-4 border-pink pl-5">
+          <h2 className="font-display text-3xl tracking-wide uppercase">{s.heading}</h2>
+          <p className="mt-2 leading-relaxed text-white/80">{s.text}</p>
         </section>
       ))}
-      <Link href={rolePath[guide.role]} className="mt-10 inline-block rounded-full border-2 border-ink bg-tangerine px-6 py-3 font-display text-lg font-extrabold">
+      <Link href={rolePath[guide.role]} className="btn-pop mt-12 inline-block rounded-xl bg-pink px-8 py-3.5 font-display text-2xl uppercase">
         {guide.role === "brand" ? "Marka başvurusu" : "Creator başvurusu"} →
       </Link>
-      <h2 className="mt-16 mb-5 font-display text-2xl font-extrabold">Diğer yazılar</h2>
+      <h2 className="mt-20 mb-6 font-display text-3xl uppercase">Diğer yazılar</h2>
       <GuideList except={guide.slug} />
     </article>
   );

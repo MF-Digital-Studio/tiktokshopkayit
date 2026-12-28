@@ -72,21 +72,21 @@ export function ApplicationForm({ role }: { role: Role }) {
     <div className="mx-auto grid max-w-6xl gap-10 px-5 py-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
       <div>
         {done && (
-          <div ref={statusRef} tabIndex={-1} role="status" className="rounded-3xl border-2 border-ink bg-white p-8">
-            <h2 className="font-display text-4xl font-extrabold">{formCopy.successTitle}</h2>
+          <div ref={statusRef} tabIndex={-1} role="status" className="rounded-3xl border border-white/15 bg-surface p-8">
+            <h2 className="split font-display text-5xl uppercase">{formCopy.successTitle}</h2>
             <p className="mt-3 text-lg">{formCopy.successText}</p>
             <ol className="mt-5 grid gap-2">
               {NEXT_STEPS.map((text, i) => (
                 <li key={text} className="flex items-center gap-3 text-sm font-medium">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-sun text-xs font-bold">{i + 1}</span>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-cyan text-xs font-extrabold text-night">{i + 1}</span>
                   {text}
                 </li>
               ))}
             </ol>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={() => window.location.reload()} className="cursor-pointer rounded-full border-2 border-ink px-5 py-2 font-bold">{formCopy.again}</button>
-              <Link href="/" className="rounded-full bg-cobalt px-5 py-2.5 font-bold text-cream">{formCopy.close}</Link>
-              <Link href="/rehber" className="rounded-full border-2 border-ink px-5 py-2 font-bold">Bu arada rehbere göz at</Link>
+              <button type="button" onClick={() => window.location.reload()} className="cursor-pointer rounded-xl border border-white/30 px-5 py-2 font-bold transition-colors hover:border-cyan hover:text-cyan">{formCopy.again}</button>
+              <Link href="/" className="rounded-xl bg-white px-5 py-2.5 font-extrabold text-night transition-colors hover:bg-cyan">{formCopy.close}</Link>
+              <Link href="/rehber" className="rounded-xl border border-white/30 px-5 py-2 font-bold transition-colors hover:border-cyan hover:text-cyan">Bu arada rehbere göz at</Link>
             </div>
           </div>
         )}
@@ -100,7 +100,7 @@ export function ApplicationForm({ role }: { role: Role }) {
             </label>
           </div>
 
-          <p className="mb-6 text-xs text-ink/70">
+          <p className="mb-6 text-xs text-white/60">
             <span aria-hidden="true">*</span> işaretli alanlar zorunludur.
           </p>
 
@@ -109,11 +109,11 @@ export function ApplicationForm({ role }: { role: Role }) {
               <div key={section.title ?? i}>
                 {section.title && (
                   <>
-                    <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold">
-                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg border-2 border-ink bg-sun font-mono text-sm">{i + 1}</span>
+                    <h2 className="flex items-center gap-3 font-display text-3xl tracking-wide uppercase">
+                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg bg-night text-lg shadow-[-3px_0_0_var(--color-cyan),3px_0_0_var(--color-pink)]">{i + 1}</span>
                       {section.title}
                     </h2>
-                    {section.note && <p className="mt-1.5 text-sm">{section.note}</p>}
+                    {section.note && <p className="mt-2 text-sm text-white/70">{section.note}</p>}
                   </>
                 )}
                 <div className={`mt-5 grid gap-5 ${section.compact ? "grid-cols-2" : "md:grid-cols-2"}`}>
@@ -128,31 +128,31 @@ export function ApplicationForm({ role }: { role: Role }) {
           <div className="mt-8">
             {def.requireNotice ? (
               <label className="flex max-w-lg cursor-pointer items-start gap-3 text-sm">
-                <input type="checkbox" name="notice" required className="mt-0.5 size-6 shrink-0 accent-cobalt" />
+                <input type="checkbox" name="notice" required className="mt-0.5 size-6 shrink-0 accent-pink" />
                 <span>
-                  <a href="/gizlilik" target="_blank" rel="noopener" className="font-bold underline">Aydınlatma metnini</a> okudum. Bilgilerimin başvurumu değerlendirmek ve iş birliğini planlamak için işleneceğini biliyorum. *
+                  <a href="/gizlilik" target="_blank" rel="noopener" className="font-bold text-cyan underline">Aydınlatma metnini</a> okudum. Bilgilerimin başvurumu değerlendirmek ve iş birliğini planlamak için işleneceğini biliyorum. *
                 </span>
               </label>
             ) : (
               <p className="max-w-lg text-sm">
                 Bilgilerin yalnızca başvurunu değerlendirmek için işlenir.{" "}
-                <a href="/gizlilik" target="_blank" rel="noopener" className="font-bold underline">Aydınlatma metnini</a> okuyabilirsin.
+                <a href="/gizlilik" target="_blank" rel="noopener" className="font-bold text-cyan underline">Aydınlatma metnini</a> okuyabilirsin.
               </p>
             )}
           </div>
 
           {state.status === "error" && (
-            <p role="alert" className="mt-5 rounded-xl border-2 border-ink bg-tangerine px-4 py-2 font-bold">{state.message}</p>
+            <p role="alert" className="mt-5 rounded-xl border border-pink bg-pink/15 px-4 py-2 font-bold">{state.message}</p>
           )}
 
-          <button type="submit" aria-disabled={pending} className="mt-8 cursor-pointer rounded-full border-2 border-ink bg-tangerine px-7 py-3 font-display text-lg font-extrabold shadow-[4px_4px_0_var(--color-ink)]">
+          <button type="submit" aria-disabled={pending} className="btn-pop mt-8 cursor-pointer rounded-xl bg-pink px-10 py-3.5 font-display text-2xl uppercase">
             {pending ? formCopy.sending : formCopy.submit}
           </button>
         </form>
       </div>
 
       <aside className="flex justify-center">
-        <div className="w-full max-w-sm lg:sticky lg:top-8 lg:self-start">
+        <div className="w-full max-w-sm lg:sticky lg:top-28 lg:self-start">
           <Card {...card} progress={done ? 100 : card.progress} stamped={done} />
         </div>
       </aside>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { FieldDef } from "@/content/forms";
 
 const control =
-  "mt-1.5 block w-full min-w-0 rounded-xl border-2 border-ink/30 bg-white px-3.5 text-base placeholder:text-ink/40 focus:border-cobalt";
+  "mt-1.5 block w-full min-w-0 rounded-xl border border-white/15 bg-surface px-3.5 text-base transition-colors placeholder:text-white/35 hover:border-white/35 focus:border-cyan";
 
 function CategoryField({ field }: { field: FieldDef }) {
   const [count, setCount] = useState(0);
@@ -14,7 +14,7 @@ function CategoryField({ field }: { field: FieldDef }) {
         {field.label}
         {!field.optional && <span aria-hidden="true"> *</span>}
       </legend>
-      <p className="mt-1 text-xs text-ink/70" aria-live="polite">
+      <p className="mt-1 text-xs text-white/60" aria-live="polite">
         {count ? `${count} kategori seçtin.` : "Birden fazla seçebilirsin."}
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
@@ -28,7 +28,7 @@ function CategoryField({ field }: { field: FieldDef }) {
               required={i === 0 && count === 0 && !field.optional}
               className="peer absolute inset-0 size-full cursor-pointer appearance-none"
             />
-            <span className="pointer-events-none relative flex min-h-10 items-center rounded-full border-2 border-ink/30 bg-white px-3.5 text-sm font-medium peer-checked:border-ink peer-checked:bg-cobalt peer-checked:text-cream peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-tangerine">
+            <span className="pointer-events-none relative flex min-h-10 items-center rounded-full border border-white/15 bg-surface px-3.5 text-sm font-medium transition-colors peer-hover:border-cyan peer-checked:border-pink peer-checked:bg-pink/25 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cyan">
               {o}
             </span>
           </label>

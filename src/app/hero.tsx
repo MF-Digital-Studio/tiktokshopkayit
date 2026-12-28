@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { hero, rolePath, type Role } from "@/content/site";
-import { Card } from "./card";
 import { NAME_KEY } from "./draft";
 
-/** public/ altındaki arka plan videosu. Mixkit #50422, Mixkit Stock Video Free License. */
+/**
+ * Arka plan videosu: Mixkit #50422 (Mixkit Stock Video Free License),
+ * sonunda kendi hazırladığımız örnek telefon alışveriş sahnesi. Telefon sağda durur.
+ */
 const HERO_VIDEO = "/video/hero.mp4";
 
 export function Hero() {
@@ -16,8 +18,8 @@ export function Hero() {
   return (
     <section id="basla" className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <video src={HERO_VIDEO} autoPlay muted loop playsInline className="size-full object-cover motion-reduce:hidden" />
-        <span className="absolute inset-0 bg-night/60" />
+        <video src={HERO_VIDEO} autoPlay muted loop playsInline className="size-full object-cover object-[75%_center] motion-reduce:hidden lg:object-center" />
+        <span className="absolute inset-0 bg-night/75 lg:bg-transparent lg:bg-linear-to-r lg:from-night/85 lg:via-night/45 lg:to-night/5" />
       </div>
 
       <div className="mx-auto max-w-6xl px-5 pt-10 pb-20 lg:pt-12">
@@ -27,7 +29,7 @@ export function Hero() {
           <span className="slab">{hero.title[1]}</span>
         </h1>
 
-        <div className="mt-8 grid items-start gap-14 lg:grid-cols-[1fr_22rem]">
+        <div className="mt-8">
           <div>
             <p className="max-w-xl text-xl leading-snug font-medium">{hero.text}</p>
 
@@ -70,9 +72,6 @@ export function Hero() {
               </Link>
             </div>
             <p className="mt-4 text-sm text-white/75">Bağımsız ajans sitesidir, TikTok’un resmî sitesi değildir.</p>
-          </div>
-          <div className="flex justify-center">
-            <Card role={role} name={name} progress={name.trim() ? 20 : 4} />
           </div>
         </div>
       </div>

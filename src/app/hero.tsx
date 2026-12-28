@@ -7,7 +7,7 @@ import { Card } from "./card";
 import { NAME_KEY } from "./draft";
 
 /** public/ altındaki arka plan videosu; yoksa yalnızca ışıklar görünür. */
-const HERO_VIDEO: string | null = null;
+const HERO_VIDEO: string | null = "/video/hero.mp4"; // Mixkit #50422, Mixkit Stock Video Free License
 
 export function Hero() {
   const [role, setRole] = useState<Role>("brand");
